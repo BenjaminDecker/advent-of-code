@@ -24,5 +24,5 @@ let () =
   let lines = read_lines "bin/01/input.txt" in
   print_endline "Solution 1:";
   sol01 lines |> print_int |> print_newline;
-  (* print_endline "Solution 2:"; *)
+  print_endline "Solution 2:";
   sol02 lines |> print_int |> print_newline
