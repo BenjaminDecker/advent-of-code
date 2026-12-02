@@ -142,4 +142,4 @@ let count_occurances numbers =
       if v = elem then (v, n + 1) :: List.tl acc else (elem, 1) :: acc
     )
     acc
-    numbers
+    (List.tl numbers)
