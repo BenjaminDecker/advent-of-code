@@ -132,3 +132,14 @@ let transpose_list_list l =
       if List.exists (fun l -> l = []) lines then None
       else Some (lines |> List.map List.hd, lines |> List.map List.tl))
   |> List.of_seq
+
+let count_occurances numbers =
+  let numbers = numbers |> List.sort compare in
+  let acc = [(List.hd numbers, 1)] in
+  List.fold_left
+    (
+      fun acc elem -> let (v, n) = List.hd acc in
+      if v = elem then (v, n + 1) :: List.tl acc else (elem, 1) :: acc
+    )
+    acc
+    numbers

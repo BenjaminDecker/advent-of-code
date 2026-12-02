@@ -1,16 +1,5 @@
 open Aoc_2026.Utils
 
-let count_occurances numbers =
-  let numbers = numbers |> List.sort compare in
-  let acc = [(List.hd numbers, 1)] in
-  List.fold_left
-    (
-      fun acc elem -> let (v, n) = List.hd acc in
-      if v = elem then (v, n + 1) :: List.tl acc else (elem, 1) :: acc
-    )
-    acc
-    numbers
-
 let occurances lines = lines |> List.map int_of_string |> List.sort compare |> count_occurances |> List.sort (fun (_, a) (_, b) -> compare b a)
 
 let sol01 lines = let occ = occurances lines in
