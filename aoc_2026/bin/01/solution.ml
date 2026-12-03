@@ -1,11 +1,15 @@
 open Aoc_2026.Utils
 
-let occurances lines = lines |> List.map int_of_string |> List.sort compare |> count_occurances |> List.sort (fun (_, a) (_, b) -> compare b a)
+let occurances lines =
+  lines |> List.map int_of_string |> List.sort compare |> count_occurances
+  |> List.sort (fun (_, a) (_, b) -> compare b a)
 
-let sol01 lines = let occ = occurances lines in
+let sol01 lines =
+  let occ = occurances lines in
   fst (List.nth occ 0) * fst (List.nth occ 1) * fst (List.nth occ 2)
 
-let sol02 lines = let occ = List.rev (occurances lines) in
+let sol02 lines =
+  let occ = List.rev (occurances lines) in
   fst (List.nth occ 0) * fst (List.nth occ 1) * fst (List.nth occ 2)
 
 let () =
